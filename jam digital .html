@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar Digital Clock - Ujang</title>
+
+<style>
+:root{
+  --bg:#000000;
+  --card:#111111;
+  --text:#ffffff;
+  --accent:#00fff7;
+  --font:'Inter', system-ui, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:var(--bg);
+  font-family:var(--font);
+}
+
+/* detik di atas */
+.seconds{
+  font-size:32px;
+  font-weight:600;
+  color:var(--accent);
+  margin-bottom:12px;
+  letter-spacing:4px;
+}
+
+/* jam utama */
+.clock{
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.block{
+  width:95px;
+  height:125px;
+  background:var(--card);
+  color:var(--text);
+  font-size:68px;
+  font-weight:700;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:16px;
+  box-shadow:0 12px 28px #000;
+}
+
+.colon{
+  font-size:64px;
+  color:var(--accent);
+  align-self:center;
+}
+
+/* kontrol */
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+.controls label{
+  color:#aaa;
+  font-size:13px;
+}
+
+input, select{
+  background:#111;
+  color:white;
+  border:none;
+  padding:8px 10px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- detik -->
+<div class="seconds" id="sec">00</div>
+
+<!-- jam & menit -->
+<div class="clock">
+  <div class="block" id="h">00</div>
+  <div class="colon">:</div>
+  <div class="block" id="m">00</div>
+</div>
+
+<!-- kontrol -->
+<div class="controls">
+  <label>Warna Angka
+    <input type="color" id="colorText">
+  </label>
+
+  <label>Warna Kotak
+    <input type="color" id="colorCard">
+  </label>
+
+  <label>Warna Detik
+    <input type="color" id="colorSec">
+  </label>
+
+  <label>Font
+    <select id="fontSelect">
+      <option value="Inter">Inter (Modern)</option>
+      <option value="Poppins">Poppins</option>
+      <option value="Orbitron">Orbitron</option>
+      <option value="monospace">Monospace</option>
+    </select>
+  </label>
+</div>
+
+<script>
+function updateTime(){
+  const now = new Date();
+  h.textContent = String(now.getHours()).padStart(2,"0");
+  m.textContent = String(now.getMinutes()).padStart(2,"0");
+  sec.textContent = String(now.getSeconds()).padStart(2,"0");
+}
+setInterval(updateTime,1000);
+updateTime();
+
+/* kontrol warna & font */
+colorText.oninput = e=>{
+  document.querySelectorAll(".block").forEach(b=>b.style.color=e.target.value);
+}
+colorCard.oninput = e=>{
+  document.documentElement.style.setProperty("--card", e.target.value);
+}
+colorSec.oninput = e=>{
+  document.querySelector(".seconds").style.color = e.target.value;
+}
+fontSelect.onchange = e=>{
+  document.body.style.fontFamily = e.target.value;
+}
+</script>
+
+</body>
+</html>
